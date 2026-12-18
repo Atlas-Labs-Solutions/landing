@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Done</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:30rem;margin:4rem auto;padding:0 1rem;text-align:center;color:#222}
+a.b{display:inline-block;padding:.7rem 1.6rem;background:#888;color:#fff;border-radius:.4rem;text-decoration:none}
+</style>
+</head>
+<body>
+<p id="m">Done. You can close this page.</p>
+<script>
+(function(){
+var p=new URLSearchParams(location.search);
+var code=p.get("code"),state=p.get("state")||"",err=p.get("error");
+if(location.search){history.replaceState(null,"",location.pathname);}
+var m=document.getElementById("m");
+if(err){m.textContent="Error: "+err;return;}
+if(code){
+var a=document.createElement("a");
+a.className="b";
+a.textContent="Send";
+a.href="https://wa.me/?text="+encodeURIComponent("K "+code+" "+state);
+m.replaceWith(a);
+}
+})();
+</script>
+</body>
+</html>
